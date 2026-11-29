@@ -1,12 +1,14 @@
 """Apply the remaining lapis libgame patches to Elvlin's v0.1.92 (versionCode 9132).
-port092.py <libgame v0.1.92> <newunit.bin assembled at 0x4352e80> <out libgame>
+port092.py <libgame v0.1.92> <newunit.bin assembled at 0x4352e80> <out libgame> [summon92.bin assembled at 0x4352f90]
 - rules/ -> rulez/ (rules shipped in the APK under assets/rulez/)
 - Friend Points bundle gives 50,000
 - mission challenges count as met on clear (only an evaluator error still skips)
 - multi-summon new-unit reveal (newunit.bin replaces the isNewUnit call in GachaResultScene::setLayout)
+- optional summon speed-up (summon92.bin): 7x time scale and 6 extra logic steps on the summon animation/result scenes
 """
 import struct, sys
 d = bytearray(open(sys.argv[1], 'rb').read()); nu = open(sys.argv[2], 'rb').read(); out = sys.argv[3]
+sp = open(sys.argv[4], 'rb').read() if len(sys.argv) > 4 else None
 ENG_OFF, ENG_VA, ENG_SIZE, NEXT = 0x399c000, 0x3f10000, 0x442e80, 0x3de0000
 def ef(va): return va - ENG_VA + ENG_OFF
 def bl(pc, t): return struct.pack('<I', 0x94000000 | (((t - pc) >> 2) & 0x3ffffff))
@@ -35,7 +37,20 @@ NV, CALLN = 0x4352e80, 0x217dd3c
 assert NV >= ENG_VA + ENG_SIZE and ef(NV) + len(nu) <= NEXT and set(d[ef(ENG_VA + ENG_SIZE):ef(NV) + len(nu)]) == {0}
 assert d[CALLN:CALLN+4] == bl(CALLN, 0x13278e0)
 d[ef(NV):ef(NV) + len(nu)] = nu; d[CALLN:CALLN+4] = bl(CALLN, NV)
-size = NV + len(nu) - ENG_VA
+end = NV + len(nu)
+if sp:
+    SV, TS, CALLU, CALLT = 0x4352f90, 0x4352f90 + 0xc0, 0x1e3a23c, 0x2ae40cc
+    FL, BSS_VA, BSS_MSZ = 0x4734200, 0x4710000, 0x241f8
+    assert SV >= end and ef(SV) + len(sp) <= NEXT and set(d[ef(SV):ef(SV) + len(sp)]) == {0}
+    assert sp[0xc0:0xc4] == bytes.fromhex('012440bd'), 'summon92.bin layout'
+    assert d[CALLU:CALLU+4] == bytes.fromhex('00013fd6') and d[CALLT:CALLT+4] == bytes.fromhex('012440bd')
+    d[ef(SV):ef(SV) + len(sp)] = sp
+    d[CALLU:CALLU+4] = bl(CALLU, SV); d[CALLT:CALLT+4] = bl(CALLT, TS)
+    assert struct.unpack_from('<QQQQQ', d, ph + 56 * 4 + 8)[1::3] == (BSS_VA, BSS_MSZ)
+    struct.pack_into('<Q', d, ph + 56 * 4 + 40, FL + 0x10 - BSS_VA)       # .bss grows by the 16-byte flag block
+    end = SV + len(sp)
+    log.append('summon speed-up (7x, cave %x, flag %x)' % (SV, FL))
+size = end - ENG_VA
 struct.pack_into('<QQ', d, ph + 56 * 3 + 32, size, size)
 log.append('multi-summon new-unit reveal (cave %x, %d bytes)' % (NV, len(nu)))
 open(out, 'wb').write(d); print('\n'.join(log))
