@@ -98,3 +98,7 @@ Unofficial patched builds of Elvlin's Exvius Offline (https://github.com/Elvlin/
 
 ## v0.1.90-lapis61 (9147): cryst bundles
 - `crysts=1000`: 11 bundles 990000300-310 (1 gil, repeatable): 8 element Crysts, 8 Megacrysts, Esper/Sacred/Holy/Divine Crystals, and Alcryst-Milcryst-Heavicryst-Giancryst-Purecryst for White, Black, Green, Power, Guard, Healing, Support and Tech (270000100+).
+
+## v0.1.92-lapis62 (9148): rebased on Elvlin v0.1.92 (data r38)
+- Removed (Elvlin now has his own): auto-play 99, raid auto-play, 3x battle speed and speed button, Bulk Fusion 5/6-star buttons, unit search fix.
+- Kept: 30-unit summons x3 price, friend 30 for 6000, Friend Points 50,000, drops x10, challenges auto-met, new-unit reveal, Lapis Chest 500k, TMR / Super Trust Moogle / cryst / King Pot bundles. Data frozen at r38. Untested on phone.

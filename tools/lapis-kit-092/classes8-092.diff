@@ -1,0 +1,22 @@
+--- c8/smali/com/exvius/local/DataUpdates.smali	2026-11-28 20:33:51.518835316 -0500
++++ c8m/smali/com/exvius/local/DataUpdates.smali	2026-11-28 20:34:02.716124046 -0500
+@@ -3719,6 +3719,19 @@
+ 
+     if-gt v2, v0, :cond_d
+ 
++    # lapis: game data is frozen at revision 38 (the rules shipped in this APK under rulez/ are r38)
++    const-string v2, "revision"
++
++    invoke-virtual {v5, v2}, Lorg/json/JSONObject;->getLong(Ljava/lang/String;)J
++
++    move-result-wide v6
++
++    const-wide/16 v8, 0x26
++
++    cmp-long v2, v6, v8
++
++    if-gtz v2, :cond_a
++
+     .line 696
+     if-nez p1, :cond_9
+ 
