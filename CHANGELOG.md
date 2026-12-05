@@ -105,3 +105,6 @@ Unofficial patched builds of Elvlin's Exvius Offline (https://github.com/Elvlin/
 
 ## v0.1.92-lapis63 (9149): summon speed-up back
 - Summon animation and result screens run at 7x (time scale 7 and 6 extra logic steps), standalone (`summon.s`, cave 0x4352f90, flag 0x4734200); no battle speed, no button.
+
+## v0.1.93-lapis64 (9150): rebased on Elvlin v0.1.93 (data r39)
+- Same features as lapis63. Engine addresses now found by signature (`port_auto.py`). Rules from the r39 game-assets; data frozen at r39.
