@@ -26,6 +26,7 @@ FUSION6 = 'fusion6' in EXTRA
 GACHA8 = 'gacha8' in EXTRA
 NEWUNIT = 'newunit' in EXTRA
 STMR = next((int(a[5:]) for a in EXTRA if a.startswith('stmr=')), None)
+SUPERCITE = next((int(a[10:]) for a in EXTRA if a.startswith('supercite=')), None)
 CRYSTS = next((int(a[7:]) for a in EXTRA if a.startswith('crysts=')), None)
 CHEST = next((int(a[6:]) for a in EXTRA if a.startswith('chest=')), None)
 FUSION5 = 'fusion5' in EXTRA or FUSION6
@@ -141,6 +142,11 @@ def edit_rule(name, data):
                 r['bundles'].append({'id': bid, 'name': '%s x%d' % (lab, CRYSTS), 'icon': '3197_20230905013503.png',
                                      'gil': 1, 'limit': None, 'contents': ['20:%d:%d' % (i, CRYSTS) for i in rg]})
             log.append('rules: %d cryst bundles from 990000300 (x%d each, 1 gil, repeatable)' % (len(groups), CRYSTS))
+        if SUPERCITE:
+            assert '990000320' not in set(b['id'] for b in r['bundles'])
+            r['bundles'].append({'id': '990000320', 'name': 'Supercites (8 colors) x%d' % SUPERCITE, 'icon': '3197_20230905013503.png',
+                                 'gil': 1, 'limit': None, 'contents': ['20:%d:%d' % (i, SUPERCITE) for i in range(107002700, 107003500, 100)]})
+            log.append('rules: bundle 990000320 Supercites x%d each (1 gil, repeatable)' % SUPERCITE)
         return json.dumps(r, ensure_ascii=False, indent=1).encode()
     if FP_DRAWS and name in ('summon/index.json', 'summon/full/1.json'):
         # 0.1.36 reads summons from summon/ (gacha_*.json are legacy and unread); friend multi = 10 for 2000

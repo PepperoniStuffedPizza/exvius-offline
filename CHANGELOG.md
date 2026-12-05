@@ -108,3 +108,6 @@ Unofficial patched builds of Elvlin's Exvius Offline (https://github.com/Elvlin/
 
 ## v0.1.93-lapis64 (9150): rebased on Elvlin v0.1.93 (data r39)
 - Same features as lapis63. Engine addresses now found by signature (`port_auto.py`). Rules from the r39 game-assets; data frozen at r39.
+
+## v0.1.93-lapis65 (9151): Supercite bundle
+- `supercite=50`: bundle 990000320, 50 of each of the 8 Supercites (107002700-107003400), 1 gil, repeatable.
