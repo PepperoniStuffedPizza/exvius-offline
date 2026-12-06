@@ -26,6 +26,7 @@ FUSION6 = 'fusion6' in EXTRA
 GACHA8 = 'gacha8' in EXTRA
 NEWUNIT = 'newunit' in EXTRA
 STMR = next((int(a[5:]) for a in EXTRA if a.startswith('stmr=')), None)
+ESPERORE = next((int(a[9:]) for a in EXTRA if a.startswith('esperore=')), None)
 SUPERCITE = next((int(a[10:]) for a in EXTRA if a.startswith('supercite=')), None)
 CRYSTS = next((int(a[7:]) for a in EXTRA if a.startswith('crysts=')), None)
 CHEST = next((int(a[6:]) for a in EXTRA if a.startswith('chest=')), None)
@@ -147,6 +148,12 @@ def edit_rule(name, data):
             r['bundles'].append({'id': '990000320', 'name': 'Supercites (8 colors) x%d' % SUPERCITE, 'icon': '3197_20230905013503.png',
                                  'gil': 1, 'limit': None, 'contents': ['20:%d:%d' % (i, SUPERCITE) for i in range(107002700, 107003500, 100)]})
             log.append('rules: bundle 990000320 Supercites x%d each (1 gil, repeatable)' % SUPERCITE)
+        if ESPERORE:
+            # Esper Ore 106210200 plus the 8 colored Esper Ores 106210300-106211000 (Chamber of Supercite steals)
+            assert '990000321' not in set(b['id'] for b in r['bundles'])
+            r['bundles'].append({'id': '990000321', 'name': 'Esper Ores (all 9) x%d' % ESPERORE, 'icon': '3197_20230905013503.png',
+                                 'gil': 1, 'limit': None, 'contents': ['20:%d:%d' % (i, ESPERORE) for i in range(106210200, 106211100, 100)]})
+            log.append('rules: bundle 990000321 Esper Ores x%d each (1 gil, repeatable)' % ESPERORE)
         return json.dumps(r, ensure_ascii=False, indent=1).encode()
     if FP_DRAWS and name in ('summon/index.json', 'summon/full/1.json'):
         # 0.1.36 reads summons from summon/ (gacha_*.json are legacy and unread); friend multi = 10 for 2000

@@ -111,3 +111,6 @@ Unofficial patched builds of Elvlin's Exvius Offline (https://github.com/Elvlin/
 
 ## v0.1.93-lapis65 (9151): Supercite bundle
 - `supercite=50`: bundle 990000320, 50 of each of the 8 Supercites (107002700-107003400), 1 gil, repeatable.
+
+## v0.1.93-lapis66 (9152): Esper Ore bundle
+- `esperore=50`: bundle 990000321, 50 of Esper Ore (106210200) and of each of the 8 colored Esper Ores (106210300-106211000), 1 gil, repeatable.
