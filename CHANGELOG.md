@@ -114,3 +114,11 @@ Unofficial patched builds of Elvlin's Exvius Offline (https://github.com/Elvlin/
 
 ## v0.1.93-lapis66 (9152): Esper Ore bundle
 - `esperore=50`: bundle 990000321, 50 of Esper Ore (106210200) and of each of the 8 colored Esper Ores (106210300-106211000), 1 gil, repeatable.
+
+## lapis67 - lapis72 (Elvlin v0.2.6, then v0.2.7)
+- lapis67: rebuilt on Elvlin v0.2.6 (data r49); my auto-play limit removal stays dropped (he added Auto Play 1-100).
+- lapis68: fourth battle speed step, x10 (button cycles 1,2,3,4).
+- lapis69: "Confirm Autoplay" countdown starts at 0 s.
+- lapis70: game no longer pauses when it loses focus (split screen / pop-up view).
+- lapis71: Picture-in-Picture when leaving the game.
+- lapis72: rebased on Elvlin v0.2.7 (data r50, cap raised to 50). versionCode 9158.
