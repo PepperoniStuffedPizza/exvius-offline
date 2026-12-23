@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exvius effect viewer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <header>
+    <h1>Effect viewer</h1>
+    <input id="search" type="search" placeholder="Skill, unit, esper or file name" aria-label="Search effects" autocomplete="off" spellcheck="false">
+    <div id="categories" role="group" aria-label="Category"></div>
+    <label class="check"><input id="attacks" type="checkbox" checked> Attacks only, hide healing and support</label>
+    <p id="count" aria-live="polite"></p>
+  </header>
+  <div id="list" tabindex="0" role="listbox" aria-label="Effects"><div id="spacer"></div></div>
+</aside>
+<main>
+  <div id="heading"><h2 id="name">Loading the list…</h2><p id="about"></p></div>
+  <div id="stage"><canvas id="canvas"></canvas><p id="message" role="status"></p></div>
+  <div id="timeline"><input id="seek" type="range" min="0" max="0" value="0" aria-label="Frame"><div id="hits" aria-hidden="true"></div></div>
+  <div id="controls">
+    <button id="previous" title="Previous effect (up arrow)">Previous</button>
+    <button id="play" class="main" title="Play or pause (space)">Pause</button>
+    <button id="next" title="Next effect (down arrow)">Next</button>
+    <span id="frame">0 / 0</span>
+    <label>Speed <select id="speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+    <label>When it ends <select id="ending"><option value="loop">Play again</option><option value="next">Next effect</option><option value="stop">Stop</option></select></label>
+    <label>Show <select id="view"><option value="field">Battlefield, as in the game</option><option value="wide">Past its edges</option><option value="screen">Whole phone screen</option></select></label>
+    <label>Background <input id="background" type="color" value="#1d2233"></label>
+    <label class="check"><input id="figures" type="checkbox" checked> Stand-ins</label>
+  </div>
+  <p id="notes"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

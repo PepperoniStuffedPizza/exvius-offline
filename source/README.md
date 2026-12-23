@@ -9,6 +9,7 @@ This folder contains the offline adaptation, local game logic and Android integr
 | `memorial/android/` | Android download/bootstrap integration and embedded local runtime. |
 | `harness/` | Protocol and content inspection utilities. |
 | `docs/` | Supporting format and implementation documentation. |
+| `effect_viewer/` | Browser viewer for every battle effect. See its [README](effect_viewer/README.md). |
 
 ## Building
 
